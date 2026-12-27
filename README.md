@@ -1,138 +1,97 @@
 # @rmdes/indiekit-endpoint-webmention-sender
 
-Webmention sender endpoint for Indiekit. Automatically discovers and sends webmentions for published posts.
+Tells the websites you link to that you mentioned them, by sending [webmentions](https://indieweb.org/Webmention) for your posts.
 
-## What it does
-
-When triggered, this plugin:
-
-1. Finds posts that haven't had webmentions sent yet
-2. Extracts external links from post content
-3. Discovers webmention endpoints on target URLs (via Link header or HTML)
-4. Sends webmentions (or pingbacks as fallback)
-5. Marks posts as processed to avoid duplicate sends
+It needs no scheduled task or script, and works wherever your website is built and hosted, as long as Indiekit can open its pages.
 
 ## Installation
 
-```bash
+```sh
 npm install @rmdes/indiekit-endpoint-webmention-sender
 ```
 
-## Usage
-
-Add `@rmdes/indiekit-endpoint-webmention-sender` to your Indiekit config:
+Add the plug-in to your Indiekit configuration:
 
 ```js
 export default {
-  plugins: [
-    "@rmdes/indiekit-endpoint-webmention-sender",
-    // ... other plugins
-  ],
-
-  "@rmdes/indiekit-endpoint-webmention-sender": {
-    mountPath: "/webmention-sender", // Optional, defaults to /webmention-sender
-    timeout: 10000, // Optional, endpoint discovery timeout in ms
-    userAgent: "My Site Webmention Sender", // Optional
-  },
+  plugins: ["@rmdes/indiekit-endpoint-webmention-sender"],
 };
 ```
 
+Requires Node.js 22.1 or later and a database, MongoDB or SQLite.
+
+## Usage
+
+Publish a post that links to another website. Every 5 minutes, the plug-in:
+
+1. Looks for new posts.
+2. Opens each post on your website. If the page isn't online yet, it tries again at the next run, for up to 24 hours.
+3. Finds the links to other websites inside the post's `h-entry`, including those for replies, likes, reposts and bookmarks.
+4. Sends a webmention to each website that accepts them, or a pingback to those that only accept that.
+
+If a website is down, the plug-in tries again up to 3 times, an hour apart. The results are on the ‘Webmention Sender’ page in Indiekit.
+
+**Posts you published before installing the plug-in are left alone.** To send webmentions for one of them, [ask for it by address](#send-now).
+
+Webmentions are sent once per post. They are not sent again when you edit or delete it.
+
+## Send now
+
+You don't need this for the plug-in to work. It is useful to send webmentions as soon as your website is deployed, and for Indiekit servers that sleep when nobody uses them, because the request wakes them up.
+
+First, create an environment variable for your Indiekit server called `WEBHOOK_SECRET` and give it a secret, hard-to-guess value. This is the variable Indiekit also uses for its syndication webhook.
+
+If a proxy in front of Indiekit only forwards some paths, add `/webmention-sender` to them.
+
+### Netlify
+
+In your site's ‘Build & Deploy’ settings, add an [outgoing webhook](https://docs.netlify.com/site-deploys/notifications/#outgoing-webhooks):
+
+- **Event to listen for:** ‘Deploy succeeded’
+- **URL to notify:** `[YOUR_INDIEKIT_URL]/webmention-sender`
+- **JWS secret token:** the value of `WEBHOOK_SECRET`
+
+### Docker, Cloudron, GitHub Actions and others
+
+Run this once your website is deployed, for example as the last line of your build script:
+
+```sh
+curl -X POST -H "Authorization: Bearer $WEBHOOK_SECRET" https://indiekit.example/webmention-sender
+```
+
+If a service can only call an address, use `https://indiekit.example/webmention-sender?token=[WEBHOOK_SECRET]`. Prefer the header where you can, as addresses are often kept in logs.
+
+### One post
+
+Add `source_url` to send webmentions for a single post. This also works for posts older than the plug-in, and for posts whose page took too long to appear:
+
+```sh
+curl -X POST -H "Authorization: Bearer $WEBHOOK_SECRET" "https://indiekit.example/webmention-sender?source_url=https://example.com/notes/1"
+```
+
+## Options
+
+| Option      | Type     | Description                                                                              |
+| :---------- | :------- | :--------------------------------------------------------------------------------------- |
+| `interval`  | `number` | Time between runs, in milliseconds. _Optional_, defaults to `300000` (5 minutes).          |
+| `timeout`   | `number` | How long to wait for a website to answer, in milliseconds. _Optional_, defaults to `10000`. |
+| `userAgent` | `string` | How the plug-in introduces itself to other websites. _Optional_.                         |
+| `mountPath` | `string` | Path to the plug-in. _Optional_, defaults to `/webmention-sender`.                       |
+
 ## API
 
-### GET /webmention-sender
+| Request                             | Access                                                   | Response                                          |
+| :---------------------------------- | :------------------------------------------------------- | :------------------------------------------------ |
+| `GET /webmention-sender/api/status` | Public                                                   | Number of `pending`, `sent` and `unreachable` posts |
+| `POST /webmention-sender`           | `WEBHOOK_SECRET`, or a token with the `update` scope     | What was sent, failed and skipped for each post   |
 
-Returns status information about pending and sent webmentions.
+One request processes up to 10 posts. Only one run happens at a time: a request made during a run gets an answer saying so, and sends nothing.
 
-**Response:**
-```json
-{
-  "pending": 5,
-  "sent": 42
-}
-```
+## Upgrading from 1.1
 
-### POST /webmention-sender
-
-Processes pending posts and sends webmentions. Requires authentication.
-
-**Headers:**
-- `Authorization: Bearer <token>` (must have `update` scope)
-
-**Query Parameters:**
-- `source_url` (optional) - Process only a specific post URL
-
-**Response:**
-```json
-{
-  "success": "OK",
-  "success_description": "Processed 2 posts: 5 sent, 1 failed, 3 skipped",
-  "results": [
-    {
-      "url": "https://example.com/posts/hello",
-      "sent": [
-        { "target": "https://other.site/article", "endpoint": "https://other.site/webmention", "type": "webmention", "status": 202 }
-      ],
-      "failed": [],
-      "skipped": [
-        { "target": "https://no-webmention.site/", "reason": "No webmention endpoint found" }
-      ]
-    }
-  ]
-}
-```
-
-## Automatic Processing
-
-For automatic webmention sending, add a polling loop to your deployment. Example for Cloudron's `start.sh`:
-
-```bash
-# Webmention sender - polls every 5 minutes
-(
-    echo "[webmention] Starting auto-send polling"
-    while true; do
-        SECRET=$(cat /app/data/config/.secret 2>/dev/null)
-        ORIGIN="${CLOUDRON_APP_ORIGIN}"
-
-        if [ -n "$SECRET" ]; then
-            TOKEN=$(node -e "
-                const jwt = require('jsonwebtoken');
-                const token = jwt.sign(
-                    { me: '$ORIGIN', scope: 'update' },
-                    '$SECRET',
-                    { expiresIn: '5m' }
-                );
-                console.log(token);
-            " 2>/dev/null)
-
-            if [ -n "$TOKEN" ]; then
-                RESULT=$(curl -s -X POST "http://localhost:8080/webmention-sender?token=${TOKEN}" 2>&1)
-                echo "[webmention] $(date '+%Y-%m-%d %H:%M:%S') - $RESULT"
-            fi
-        fi
-
-        sleep 300  # 5 minutes
-    done
-) &
-```
-
-## How it works
-
-1. **Link Extraction**: Uses Cheerio to parse HTML and extract all external links (excluding internal links and share intents)
-
-2. **Endpoint Discovery**: For each target URL:
-   - Checks `Link` HTTP header for `rel="webmention"`
-   - Checks `X-Pingback` header (fallback)
-   - Parses HTML for `<link rel="webmention">` or `<a rel="webmention">`
-
-3. **Sending**: Sends a POST request with `source` and `target` parameters:
-   ```
-   POST /webmention HTTP/1.1
-   Content-Type: application/x-www-form-urlencoded
-
-   source=https://your.site/post&target=https://their.site/article
-   ```
-
-4. **Tracking**: Stores `webmention-sent: true` on processed posts in MongoDB to prevent duplicate sends
+- You can remove the script that called `POST /webmention-sender` every few minutes. If you keep it, it still works.
+- Results used to be saved in the post itself, and could end up in its file. They now have their own database collection, `webmentionSender`. Results from earlier versions are copied there, and nothing is sent twice.
+- If you go back to 1.1, it will send again the posts that 1.2 has processed.
 
 ## License
 

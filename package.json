@@ -1,6 +1,6 @@
 {
   "name": "@rmdes/indiekit-endpoint-webmention-sender",
-  "version": "1.1.4",
+  "version": "1.2.0",
   "description": "Webmention sender endpoint for Indiekit. Automatically discovers and sends webmentions for published posts.",
   "type": "module",
   "main": "index.js",
@@ -26,12 +26,11 @@
     "url": "https://github.com/rmdes/indiekit-endpoint-webmention-sender/issues"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.1"
   },
   "dependencies": {
     "cheerio": "^1.0.0",
-    "jsonwebtoken": "^9.0.0",
-    "node-fetch": "^3.3.2"
+    "jsonwebtoken": "^9.0.0"
   },
   "publishConfig": {
     "access": "public"
