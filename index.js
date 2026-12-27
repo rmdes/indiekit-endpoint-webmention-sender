@@ -2,6 +2,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import express from "express";
 import { webmentionSenderController } from "./lib/controllers/webmention-sender.js";
+import { COLLECTION, startSending } from "./lib/queue.js";
 
 // Module-level routers (matching Indiekit's endpoint pattern)
 const protectedRouter = express.Router();
@@ -9,8 +10,10 @@ const publicRouter = express.Router();
 
 const defaults = {
   mountPath: "/webmention-sender",
-  // How long to wait for endpoint discovery (ms)
-  timeout: 10000,
+  // How often to look for new posts (ms)
+  interval: 300_000,
+  // How long to wait for another site to answer (ms)
+  timeout: 10_000,
   // User agent for requests
   userAgent: "Indiekit Webmention Sender (https://getindiekit.com)",
 };
@@ -46,13 +49,13 @@ export default class WebmentionSenderEndpoint {
 
   /**
    * Public routes (no authentication for GET, token auth for POST)
-   * API endpoints for background polling
+   * JSON status, and address for webhooks
    */
   get routesPublic() {
     // JSON API for status
     publicRouter.get("/api/status", webmentionSenderController.status);
 
-    // POST endpoint for sending webmentions (requires token auth)
+    // POST endpoint for sending webmentions (requires a token or webhook secret)
     publicRouter.post("/", webmentionSenderController.post);
 
     return publicRouter;
@@ -60,9 +63,16 @@ export default class WebmentionSenderEndpoint {
 
   init(Indiekit) {
     Indiekit.addEndpoint(this);
+    Indiekit.addCollection(COLLECTION, [{ key: { url: 1 }, unique: true }]);
 
     // Store config in application for controller access
     Indiekit.config.application.webmentionSenderConfig = this.options;
     Indiekit.config.application._webmentionSenderPath = this.options.mountPath;
+
+    this._stopSending = startSending(Indiekit, this.options);
+  }
+
+  destroy() {
+    this._stopSending?.();
   }
 }
