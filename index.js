@@ -63,6 +63,10 @@ export default class WebmentionSenderEndpoint {
 
   init(Indiekit) {
     Indiekit.addEndpoint(this);
+
+    // Indiekit sets this at each request, but background work can start before
+    // the first one
+    Indiekit.config.application.collections = Indiekit.collections;
     Indiekit.addCollection(COLLECTION, [{ key: { url: 1 }, unique: true }]);
 
     // Store config in application for controller access
