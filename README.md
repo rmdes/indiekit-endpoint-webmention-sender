@@ -39,6 +39,10 @@ To send one again, open the post on the ‘Webmention Sender’ page. Every link
 
 To find a post, filter the list by what happened, by the website you linked to, or both.
 
+- **Failed**: the website can receive webmentions, but refused this one or was down. The reason is next to it.
+- **Skipped**: there was nothing to send to. Most websites cannot receive webmentions, and many WordPress websites announce pingbacks but block them. Links that lead back to your own website are skipped too.
+- **Unreachable**: the page of your post was not online in time.
+
 ## Send now
 
 You don't need this for the plug-in to work. It is useful to send webmentions as soon as your website is deployed, and for Indiekit servers that sleep when nobody uses them, because the request wakes them up.
