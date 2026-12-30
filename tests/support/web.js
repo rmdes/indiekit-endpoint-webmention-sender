@@ -24,13 +24,13 @@ export const web = (pages) => {
         });
       });
     }
-    const { status = 200, html = "", headers = {} } =
+    const { status = 200, html = "", headers = {}, redirected = url } =
       typeof page === "function" ? page() : page;
     const response = new Response(status === 204 ? null : html, {
       status,
       headers: { "content-type": "text/html", ...headers },
     });
-    Object.defineProperty(response, "url", { value: url });
+    Object.defineProperty(response, "url", { value: redirected });
     return response;
   };
 

@@ -62,7 +62,7 @@ test("looks again at a page that had no endpoint, and says when it fails", async
   web({ [d]: accepts, [`${d}wm`]: { status: 500, html: "Oops" } });
   assert.equal((await resend(application, { url, target: d })).result, "failed");
   const { status, details } = read(application);
-  assert.equal(details.failed.at(-1).error, "HTTP 500 Oops");
+  assert.equal(details.failed.at(-1).error, "HTTP 500: Oops");
   assert.deepEqual(details.skipped, []);
   assert.equal(status, "sent", "a retry by hand starts no automatic ones");
 
