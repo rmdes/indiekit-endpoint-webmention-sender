@@ -19,6 +19,27 @@
       "success": "Webmention inviati con successo",
       "error": "Errore nell'invio dei webmention"
     },
+    "filter": {
+      "title": "Filtra i post",
+      "all": "Tutti",
+      "failed": "Non riusciti",
+      "unreachable": "Non raggiungibili",
+      "pending": "In attesa",
+      "sent": "Inviati",
+      "skipped": "Ignorati",
+      "none": "Senza link",
+      "old": "Non inviati",
+      "domain": "Sito web a cui hai rimandato",
+      "apply": "Cerca",
+      "clear": "Mostra tutti i siti web",
+      "empty": "Nessun post trovato",
+      "note": {
+        "none": "Questo post non contiene link ad altri siti web",
+        "unreachable": "La pagina di questo post non era online in tempo, quindi non è stato inviato nulla",
+        "pending": "Le webmention di questo post non sono ancora state inviate",
+        "old": "Questo post è precedente al plug-in, quindi non è stato inviato nulla"
+      }
+    },
     "results": {
       "title": "Recent Results",
       "target": "Target",
@@ -43,7 +64,8 @@
       "offline": "La pagina di questo post non è online, quindi non è stato inviato nulla",
       "unknown": "Questa webmention non è nell’elenco",
       "skipped": "Quella pagina non accetta webmention",
-      "busy": "È in corso l’invio di webmention. Riprova tra un minuto"
+      "busy": "È in corso l’invio di webmention. Riprova tra un minuto",
+      "now": "Invia ora"
     },
     "help": {
       "title": "Come funziona",

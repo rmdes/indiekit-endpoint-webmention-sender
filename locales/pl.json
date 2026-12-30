@@ -19,6 +19,27 @@
       "success": "Webmentions wysłane pomyślnie",
       "error": "Błąd podczas wysyłania webmentions"
     },
+    "filter": {
+      "title": "Filtruj wpisy",
+      "all": "Wszystkie",
+      "failed": "Nieudane",
+      "unreachable": "Nieosiągalne",
+      "pending": "Oczekujące",
+      "sent": "Wysłane",
+      "skipped": "Pominięte",
+      "none": "Bez linków",
+      "old": "Niewysłane",
+      "domain": "Strona, do której prowadzi link",
+      "apply": "Szukaj",
+      "clear": "Pokaż wszystkie strony",
+      "empty": "Nie znaleziono wpisów",
+      "note": {
+        "none": "Ten wpis nie zawiera linków do innych stron",
+        "unreachable": "Strona tego wpisu nie pojawiła się na czas, więc nic nie wysłano",
+        "pending": "Webmentions dla tego wpisu nie zostały jeszcze wysłane",
+        "old": "Ten wpis jest starszy niż wtyczka, więc nic nie wysłano"
+      }
+    },
     "results": {
       "title": "Recent Results",
       "target": "Target",
@@ -43,7 +64,8 @@
       "offline": "Strona tego wpisu nie jest dostępna, więc nic nie wysłano",
       "unknown": "Tej webmention nie ma na liście",
       "skipped": "Ta strona nie przyjmuje webmentions",
-      "busy": "Trwa wysyłanie webmentions. Spróbuj ponownie za minutę"
+      "busy": "Trwa wysyłanie webmentions. Spróbuj ponownie za minutę",
+      "now": "Wyślij teraz"
     },
     "help": {
       "title": "Jak to działa",

@@ -31,11 +31,13 @@ Publish a post that links to another website. Every 5 minutes, the plug-in:
 
 If a website is down, the plug-in tries again up to 3 times, an hour apart. The results are on the ‘Webmention Sender’ page in Indiekit.
 
-**Posts you published before installing the plug-in are left alone.** To send webmentions for one of them, [ask for it by address](#send-now).
+**Posts you published before installing the plug-in are left alone.** To send webmentions for one of them, find it under ‘Not sent’ on the ‘Webmention Sender’ page, or [ask for it by address](#send-now).
 
 Webmentions are sent once per post. They are not sent again when you edit or delete it.
 
-To send one again, open the post on the ‘Webmention Sender’ page. Every link has a button: ‘Retry’ when it failed or the website did not accept webmentions, ‘Send again’ when it was sent. The page lists the 10 posts processed last.
+To send one again, open the post on the ‘Webmention Sender’ page. Every link has a button: ‘Retry’ when it failed or the website did not accept webmentions, ‘Send again’ when it was sent. ‘Send now’ sends for a post that is not sent yet, was unreachable or is older than the plug-in.
+
+To find a post, filter the list by what happened, by the website you linked to, or both.
 
 ## Send now
 

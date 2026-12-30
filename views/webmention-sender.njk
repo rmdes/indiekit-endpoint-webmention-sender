@@ -4,6 +4,8 @@
 <form method="post" action="{{ action }}">
   <input type="hidden" name="url" value="{{ result.url }}">
   {% if target %}<input type="hidden" name="target" value="{{ target }}">{% endif %}
+  {% if status != "all" %}<input type="hidden" name="status" value="{{ status }}">{% endif %}
+  {% if domain %}<input type="hidden" name="domain" value="{{ domain }}">{% endif %}
   {{ button({
     type: "submit",
     classes: "button--secondary button--small",
@@ -14,29 +16,17 @@
 {% endmacro %}
 
 {% block content %}
-  <div class="summary">
-    <div class="summary__item">
-      <span class="summary__value">{{ pending }}</span>
-      <span class="summary__label">{{ __("webmention-sender.pending.title") }}</span>
-    </div>
-    <div class="summary__item">
-      <span class="summary__value">{{ sent }}</span>
-      <span class="summary__label">{{ __("webmention-sender.sent.title") }}</span>
-    </div>
-    {# Only shown once posts have been abandoned, so a stuck backlog becomes
-       visible without adding a permanently empty tile #}
-    {% if unreachable > 0 %}
-    <div class="summary__item">
-      <span class="summary__value">{{ unreachable }}</span>
-      <span class="summary__label">{{ __("webmention-sender.unreachable.title") }}</span>
-    </div>
-    {% endif %}
-  </div>
-
   {{ prose({ text: __("webmention-sender.description") }) }}
 
-  {% if results and results.length > 0 %}
+  {% if filters.length > 0 %}
   <style>
+    .wm-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0 0 1rem; }
+    .wm-filters a { display: block; padding: 0.35rem 0.75rem; border: 1px solid var(--color-border, #ddd); border-radius: 2rem; text-decoration: none; }
+    .wm-filters a[aria-current] { background: var(--color-primary, #0040ff); border-color: transparent; color: var(--color-on-primary, #fff); font-weight: 600; }
+    .wm-search { display: flex; flex-wrap: wrap; align-items: end; gap: 0.5rem 1rem; margin: 0 0 1.5rem; }
+    .wm-search label { display: block; font-size: 0.85em; margin-block-end: 0.25rem; }
+    .wm-search .input { inline-size: 20rem; max-inline-size: 100%; }
+    .wm-results .wm-domains { flex-basis: 100%; color: var(--color-text-muted, #666); font-size: 0.85em; word-break: break-all; }
     .wm-results { list-style: none; padding: 0; margin: 0; }
     .wm-results > li { border: 1px solid var(--color-border, #ddd); border-radius: 0.5rem; margin-block-end: 0.75rem; }
     .wm-results details { padding: 0; }
@@ -62,7 +52,26 @@
     .wm-no-details { color: var(--color-text-muted, #666); font-style: italic; padding: 0.5rem 0; font-size: 0.85em; }
   </style>
   <section>
-    <h2>{{ __("webmention-sender.results.title") }}</h2>
+    <nav aria-label="{{ __("webmention-sender.filter.title") }}">
+      <ul class="wm-filters">
+        {% for filter in filters %}
+        <li><a href="{{ filter.href }}"{% if filter.current %} aria-current="true"{% endif %}>{{ __("webmention-sender.filter." + filter.name) }} ({{ filter.count }})</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <form class="wm-search" method="get" role="search">
+      {% if status != "all" %}<input type="hidden" name="status" value="{{ status }}">{% endif %}
+      <div>
+        <label for="wm-domain">{{ __("webmention-sender.filter.domain") }}</label>
+        <input class="input" id="wm-domain" name="domain" type="search" list="wm-domains" value="{{ domain }}" autocapitalize="none" autocomplete="off" spellcheck="false">
+        <datalist id="wm-domains">{% for each in domains %}<option value="{{ each }}">{% endfor %}</datalist>
+      </div>
+      {{ button({ type: "submit", classes: "button--secondary", text: __("webmention-sender.filter.apply") }) }}
+      {% if domain %}<a href="{{ "?status=" + status if status != "all" else "?" }}">{{ __("webmention-sender.filter.clear") }}</a>{% endif %}
+    </form>
+    {% if results.length == 0 %}
+    <p>{{ __("webmention-sender.filter.empty") }}</p>
+    {% endif %}
     <ul class="wm-results">
       {% for result in results %}
       <li>
@@ -78,8 +87,14 @@
             {% if result.skipped > 0 %}
             {{ badge({ color: "gray", text: result.skipped ~ " " ~ __("webmention-sender.results.skippedLabel") }) }}
             {% endif %}
+            {% if result.state %}
+            {{ badge({ color: "red" if result.state == "unreachable" else "gray", text: __("webmention-sender.filter." + result.state) }) }}
+            {% endif %}
             {% if result.timestamp %}
             <span class="wm-time">{{ result.timestamp | date("PPp") }}</span>
+            {% endif %}
+            {% if result.domains.length > 0 %}
+            <span class="wm-domains">→ {% for each in result.domains %}{% if loop.index <= 4 %}{{ ", " if not loop.first }}{{ each }}{% endif %}{% endfor %}{% if result.domains.length > 4 %} +{{ result.domains.length - 4 }}{% endif %}</span>
             {% endif %}
           </summary>
           <div class="wm-detail-body">
@@ -157,6 +172,12 @@
                 </tbody>
               </table>
               {% endif %}
+              {% if result.state == "none" %}
+              <p class="wm-no-details">{{ __("webmention-sender.filter.note.none") }}</p>
+              {% endif %}
+            {% elif result.state and result.state != "none" %}
+              <p class="wm-no-details">{{ __("webmention-sender.filter.note." + result.state) }}</p>
+              {{ again(result, undefined, __("webmention-sender.resend.now")) }}
             {% else %}
               <p class="wm-no-details">{{ __("webmention-sender.results.noDetails") }}</p>
               {{ again(result, undefined, __("webmention-sender.resend.again")) }}
@@ -166,6 +187,7 @@
       </li>
       {% endfor %}
     </ul>
+    {{ pagination(pages) }}
   </section>
   {% endif %}
 

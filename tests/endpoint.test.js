@@ -61,6 +61,6 @@ test("answers without a database", async () => {
   const { body } = await call(controller.status, {});
   assert.equal(body.status, "unavailable");
   const { body: page } = await call(controller.get, {});
-  assert.deepEqual([page.pending, page.results], [0, []]);
+  assert.deepEqual([page.filters, page.results], [[], []]);
   assert.equal((await call(controller.post, {}, { query: { token: "hook" } })).statusCode, 501);
 });

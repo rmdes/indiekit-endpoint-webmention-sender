@@ -19,6 +19,27 @@
       "success": "Webmentions erfolgreich gesendet",
       "error": "Fehler beim Senden von Webmentions"
     },
+    "filter": {
+      "title": "Beiträge filtern",
+      "all": "Alle",
+      "failed": "Fehlgeschlagen",
+      "unreachable": "Nicht erreichbar",
+      "pending": "Ausstehend",
+      "sent": "Gesendet",
+      "skipped": "Übersprungen",
+      "none": "Keine Links",
+      "old": "Nicht gesendet",
+      "domain": "Verlinkte Website",
+      "apply": "Suchen",
+      "clear": "Alle Websites anzeigen",
+      "empty": "Keine Beiträge gefunden",
+      "note": {
+        "none": "Dieser Beitrag enthält keine Links zu anderen Websites",
+        "unreachable": "Die Seite dieses Beitrags war nicht rechtzeitig online, daher wurde nichts gesendet",
+        "pending": "Die Webmentions für diesen Beitrag wurden noch nicht gesendet",
+        "old": "Dieser Beitrag ist älter als das Plug-in, daher wurde nichts gesendet"
+      }
+    },
     "results": {
       "title": "Recent Results",
       "target": "Target",
@@ -43,7 +64,8 @@
       "offline": "Die Seite dieses Beitrags ist nicht online, daher wurde nichts gesendet",
       "unknown": "Diese Webmention steht nicht in der Liste",
       "skipped": "Diese Seite nimmt keine Webmentions an",
-      "busy": "Gerade werden Webmentions gesendet. Versuche es in einer Minute erneut"
+      "busy": "Gerade werden Webmentions gesendet. Versuche es in einer Minute erneut",
+      "now": "Jetzt senden"
     },
     "help": {
       "title": "So funktioniert es",
