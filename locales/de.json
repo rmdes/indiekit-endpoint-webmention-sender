@@ -33,6 +33,18 @@
       "failedLabel": "failed",
       "skippedLabel": "skipped"
     },
+    "resend": {
+      "action": "Aktion",
+      "again": "Erneut senden",
+      "retry": "Erneut versuchen",
+      "sent": "Die Webmention wurde gesendet",
+      "done": "Die Webmentions für diesen Beitrag wurden erneut gesendet",
+      "failed": "Die Webmention konnte nicht gesendet werden. Der Grund steht unten",
+      "offline": "Die Seite dieses Beitrags ist nicht online, daher wurde nichts gesendet",
+      "unknown": "Diese Webmention steht nicht in der Liste",
+      "skipped": "Diese Seite nimmt keine Webmentions an",
+      "busy": "Gerade werden Webmentions gesendet. Versuche es in einer Minute erneut"
+    },
     "help": {
       "title": "So funktioniert es",
       "step1": "Wenn Sie einen Beitrag mit externen Links veröffentlichen, wird er zur ausstehenden Warteschlange hinzugefügt",

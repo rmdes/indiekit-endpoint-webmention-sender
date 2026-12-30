@@ -33,6 +33,18 @@
       "failedLabel": "failed",
       "skippedLabel": "skipped"
     },
+    "resend": {
+      "action": "Ação",
+      "again": "Enviar novamente",
+      "retry": "Tentar novamente",
+      "sent": "A webmention foi enviada",
+      "done": "As webmentions desta publicação foram enviadas novamente",
+      "failed": "Não foi possível enviar a webmention. O motivo está abaixo",
+      "offline": "A página desta publicação não está online, então nada foi enviado",
+      "unknown": "Esta webmention não está na lista",
+      "skipped": "Essa página não aceita webmentions",
+      "busy": "Webmentions estão sendo enviadas agora. Tente novamente em um minuto"
+    },
     "help": {
       "title": "Como funciona",
       "step1": "Quando você publica uma postagem com links externos, ela é adicionada à fila de pendentes",

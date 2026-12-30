@@ -33,6 +33,18 @@
       "failedLabel": "failed",
       "skippedLabel": "skipped"
     },
+    "resend": {
+      "action": "Azione",
+      "again": "Invia di nuovo",
+      "retry": "Riprova",
+      "sent": "La webmention è stata inviata",
+      "done": "Le webmention di questo post sono state inviate di nuovo",
+      "failed": "Non è stato possibile inviare la webmention. Il motivo è indicato sotto",
+      "offline": "La pagina di questo post non è online, quindi non è stato inviato nulla",
+      "unknown": "Questa webmention non è nell’elenco",
+      "skipped": "Quella pagina non accetta webmention",
+      "busy": "È in corso l’invio di webmention. Riprova tra un minuto"
+    },
     "help": {
       "title": "Come funziona",
       "step1": "Quando pubblichi un post con collegamenti esterni, viene aggiunto alla coda in sospeso",

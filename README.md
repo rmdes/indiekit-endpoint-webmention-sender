@@ -35,6 +35,8 @@ If a website is down, the plug-in tries again up to 3 times, an hour apart. The 
 
 Webmentions are sent once per post. They are not sent again when you edit or delete it.
 
+To send one again, open the post on the ‘Webmention Sender’ page. Every link has a button: ‘Retry’ when it failed or the website did not accept webmentions, ‘Send again’ when it was sent. The page lists the 10 posts processed last.
+
 ## Send now
 
 You don't need this for the plug-in to work. It is useful to send webmentions as soon as your website is deployed, and for Indiekit servers that sleep when nobody uses them, because the request wakes them up.

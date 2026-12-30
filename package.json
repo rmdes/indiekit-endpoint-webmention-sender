@@ -1,6 +1,6 @@
 {
   "name": "@rmdes/indiekit-endpoint-webmention-sender",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "description": "Webmention sender endpoint for Indiekit. Automatically discovers and sends webmentions for published posts.",
   "type": "module",
   "main": "index.js",

@@ -33,6 +33,18 @@
       "failedLabel": "failed",
       "skippedLabel": "skipped"
     },
+    "resend": {
+      "action": "Działanie",
+      "again": "Wyślij ponownie",
+      "retry": "Spróbuj ponownie",
+      "sent": "Webmention została wysłana",
+      "done": "Webmentions dla tego wpisu zostały wysłane ponownie",
+      "failed": "Nie udało się wysłać webmention. Powód podano poniżej",
+      "offline": "Strona tego wpisu nie jest dostępna, więc nic nie wysłano",
+      "unknown": "Tej webmention nie ma na liście",
+      "skipped": "Ta strona nie przyjmuje webmentions",
+      "busy": "Trwa wysyłanie webmentions. Spróbuj ponownie za minutę"
+    },
     "help": {
       "title": "Jak to działa",
       "step1": "Kiedy publikujesz post z zewnętrznymi linkami, jest dodawany do kolejki oczekujących",

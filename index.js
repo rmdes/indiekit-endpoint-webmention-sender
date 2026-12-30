@@ -44,6 +44,7 @@ export default class WebmentionSenderEndpoint {
    */
   get routes() {
     protectedRouter.get("/", webmentionSenderController.get);
+    protectedRouter.post("/resend", webmentionSenderController.resend);
     return protectedRouter;
   }
 

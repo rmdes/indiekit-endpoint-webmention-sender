@@ -33,6 +33,18 @@
       "failedLabel": "failed",
       "skippedLabel": "skipped"
     },
+    "resend": {
+      "action": "Tindakan",
+      "again": "Kirim lagi",
+      "retry": "Coba lagi",
+      "sent": "Webmention telah dikirim",
+      "done": "Webmention untuk postingan ini telah dikirim lagi",
+      "failed": "Webmention tidak dapat dikirim. Alasannya ada di bawah",
+      "offline": "Halaman postingan ini tidak daring, jadi tidak ada yang dikirim",
+      "unknown": "Webmention ini tidak ada dalam daftar",
+      "skipped": "Halaman itu tidak menerima webmention",
+      "busy": "Webmention sedang dikirim. Coba lagi dalam satu menit"
+    },
     "help": {
       "title": "Cara kerjanya",
       "step1": "Ketika Anda menerbitkan postingan dengan tautan eksternal, postingan ditambahkan ke antrean tertunda",

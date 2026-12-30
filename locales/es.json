@@ -33,6 +33,18 @@
       "failedLabel": "failed",
       "skippedLabel": "skipped"
     },
+    "resend": {
+      "action": "Acción",
+      "again": "Enviar de nuevo",
+      "retry": "Reintentar",
+      "sent": "La webmention se ha enviado",
+      "done": "Las webmentions de esta publicación se han enviado de nuevo",
+      "failed": "No se ha podido enviar la webmention. El motivo aparece abajo",
+      "offline": "La página de esta publicación no está en línea, así que no se ha enviado nada",
+      "unknown": "Esta webmention no está en la lista",
+      "skipped": "Esa página no acepta webmentions",
+      "busy": "Se están enviando webmentions. Inténtalo de nuevo en un minuto"
+    },
     "help": {
       "title": "Cómo funciona",
       "step1": "Cuando publicas una entrada con enlaces externos, se añade a la cola de pendientes",

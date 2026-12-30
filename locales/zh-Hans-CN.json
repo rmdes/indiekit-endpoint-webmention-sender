@@ -33,6 +33,18 @@
       "failedLabel": "failed",
       "skippedLabel": "skipped"
     },
+    "resend": {
+      "action": "操作",
+      "again": "重新发送",
+      "retry": "重试",
+      "sent": "Webmention 已发送",
+      "done": "此帖子的 Webmention 已重新发送",
+      "failed": "无法发送 Webmention。原因见下方",
+      "offline": "此帖子的页面不在线，因此未发送任何内容",
+      "unknown": "此 Webmention 不在列表中",
+      "skipped": "该页面不接受 Webmention",
+      "busy": "正在发送 Webmention。请一分钟后重试"
+    },
     "help": {
       "title": "工作原理",
       "step1": "当您发布包含外部链接的文章时，它会被添加到待处理队列",

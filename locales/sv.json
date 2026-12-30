@@ -33,6 +33,18 @@
       "failedLabel": "failed",
       "skippedLabel": "skipped"
     },
+    "resend": {
+      "action": "Åtgärd",
+      "again": "Skicka igen",
+      "retry": "Försök igen",
+      "sent": "Webmention har skickats",
+      "done": "Webmentions för det här inlägget har skickats igen",
+      "failed": "Det gick inte att skicka webmention. Orsaken står nedan",
+      "offline": "Inläggets sida är inte online, så inget skickades",
+      "unknown": "Denna webmention finns inte i listan",
+      "skipped": "Den sidan tar inte emot webmentions",
+      "busy": "Webmentions skickas just nu. Försök igen om en minut"
+    },
     "help": {
       "title": "Hur det fungerar",
       "step1": "När du publicerar ett inlägg med externa länkar läggs det till i den väntande kön",

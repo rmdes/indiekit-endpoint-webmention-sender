@@ -1,5 +1,18 @@
 {% extends "document.njk" %}
 
+{% macro again(result, target, text) %}
+<form method="post" action="{{ action }}">
+  <input type="hidden" name="url" value="{{ result.url }}">
+  {% if target %}<input type="hidden" name="target" value="{{ target }}">{% endif %}
+  {{ button({
+    type: "submit",
+    classes: "button--secondary button--small",
+    text: text,
+    attributes: { "aria-label": text + ": " + (target or result.url) }
+  }) }}
+</form>
+{% endmacro %}
+
 {% block content %}
   <div class="summary">
     <div class="summary__item">
@@ -39,6 +52,13 @@
     .wm-detail-table { width: 100%; border-collapse: collapse; font-size: 0.85em; margin-block-end: 0.5rem; }
     .wm-detail-table th { text-align: left; padding: 0.35rem 0.5rem; background: var(--color-offset, #f5f5f5); border-bottom: 1px solid var(--color-border, #ddd); }
     .wm-detail-table td { padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--color-border, #eee); word-break: break-all; }
+    .wm-detail-table td:has(form) { width: 1%; }
+    .wm-detail-table td .button { white-space: nowrap; word-break: normal; }
+    @media (max-width: 40rem) {
+      .wm-detail-table thead { display: none; }
+      .wm-detail-table td { display: block; border: 0; }
+      .wm-detail-table td:has(form) { width: auto; border-bottom: 1px solid var(--color-border, #eee); }
+    }
     .wm-no-details { color: var(--color-text-muted, #666); font-style: italic; padding: 0.5rem 0; font-size: 0.85em; }
   </style>
   <section>
@@ -46,7 +66,7 @@
     <ul class="wm-results">
       {% for result in results %}
       <li>
-        <details>
+        <details{% if result.url == open %} open{% endif %}>
           <summary>
             <span class="wm-url"><a href="{{ result.url }}" target="_blank" rel="noopener">{{ result.url | truncate(60) }}</a></span>
             {% if result.sent > 0 %}
@@ -73,6 +93,7 @@
                     <th>{{ __("webmention-sender.results.endpoint") }}</th>
                     <th>{{ __("webmention-sender.results.protocol") }}</th>
                     <th>{{ __("webmention-sender.results.httpStatus") }}</th>
+                    <th><span class="-!-visually-hidden">{{ __("webmention-sender.resend.action") }}</span></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -82,6 +103,7 @@
                     <td>{{ item.endpoint | truncate(50) }}</td>
                     <td>{{ item.type }}</td>
                     <td>{{ item.status }}</td>
+                    <td>{{ again(result, item.target, __("webmention-sender.resend.again")) }}</td>
                   </tr>
                   {% endfor %}
                 </tbody>
@@ -97,6 +119,7 @@
                     <th>{{ __("webmention-sender.results.endpoint") }}</th>
                     <th>{{ __("webmention-sender.results.protocol") }}</th>
                     <th>{{ __("webmention-sender.results.error") }}</th>
+                    <th><span class="-!-visually-hidden">{{ __("webmention-sender.resend.action") }}</span></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -106,6 +129,7 @@
                     <td>{{ item.endpoint | truncate(50) }}</td>
                     <td>{{ item.type }}</td>
                     <td>{{ item.error }}</td>
+                    <td>{{ again(result, item.target, __("webmention-sender.resend.retry")) }}</td>
                   </tr>
                   {% endfor %}
                 </tbody>
@@ -119,6 +143,7 @@
                   <tr>
                     <th>{{ __("webmention-sender.results.target") }}</th>
                     <th>{{ __("webmention-sender.results.reason") }}</th>
+                    <th><span class="-!-visually-hidden">{{ __("webmention-sender.resend.action") }}</span></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -126,6 +151,7 @@
                   <tr>
                     <td><a href="{{ item.target }}" target="_blank" rel="noopener">{{ item.target | truncate(50) }}</a></td>
                     <td>{{ item.reason }}</td>
+                    <td>{{ again(result, item.target, __("webmention-sender.resend.retry")) }}</td>
                   </tr>
                   {% endfor %}
                 </tbody>
@@ -133,6 +159,7 @@
               {% endif %}
             {% else %}
               <p class="wm-no-details">{{ __("webmention-sender.results.noDetails") }}</p>
+              {{ again(result, undefined, __("webmention-sender.resend.again")) }}
             {% endif %}
           </div>
         </details>
