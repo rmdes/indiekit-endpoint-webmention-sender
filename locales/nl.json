@@ -19,6 +19,27 @@
       "success": "Webmentions succesvol verzonden",
       "error": "Fout bij het verzenden van webmentions"
     },
+    "filter": {
+      "title": "Berichten filteren",
+      "all": "Alle",
+      "failed": "Mislukt",
+      "unreachable": "Onbereikbaar",
+      "pending": "In afwachting",
+      "sent": "Verstuurd",
+      "skipped": "Overgeslagen",
+      "none": "Geen links",
+      "old": "Niet verstuurd",
+      "domain": "Website waarnaar je linkte",
+      "apply": "Zoeken",
+      "clear": "Alle websites tonen",
+      "empty": "Geen berichten gevonden",
+      "note": {
+        "none": "Dit bericht heeft geen links naar andere websites",
+        "unreachable": "De pagina van dit bericht was niet op tijd online, dus er is niets verstuurd",
+        "pending": "De webmentions voor dit bericht zijn nog niet verstuurd",
+        "old": "Dit bericht is ouder dan de plug-in, dus er is niets verstuurd"
+      }
+    },
     "results": {
       "title": "Recent Results",
       "target": "Target",
@@ -43,7 +64,8 @@
       "offline": "De pagina van dit bericht is niet online, dus er is niets verstuurd",
       "unknown": "Deze webmention staat niet in de lijst",
       "skipped": "Die pagina accepteert geen webmentions",
-      "busy": "Er worden nu webmentions verstuurd. Probeer het over een minuut opnieuw"
+      "busy": "Er worden nu webmentions verstuurd. Probeer het over een minuut opnieuw",
+      "now": "Nu versturen"
     },
     "help": {
       "title": "Hoe het werkt",

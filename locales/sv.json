@@ -19,6 +19,27 @@
       "success": "Webmentions skickades framgångsrikt",
       "error": "Fel vid skickande av webmentions"
     },
+    "filter": {
+      "title": "Filtrera inlägg",
+      "all": "Alla",
+      "failed": "Misslyckade",
+      "unreachable": "Oåtkomliga",
+      "pending": "Väntande",
+      "sent": "Skickade",
+      "skipped": "Överhoppade",
+      "none": "Inga länkar",
+      "old": "Inte skickade",
+      "domain": "Webbplats du länkat till",
+      "apply": "Sök",
+      "clear": "Visa alla webbplatser",
+      "empty": "Inga inlägg hittades",
+      "note": {
+        "none": "Det här inlägget har inga länkar till andra webbplatser",
+        "unreachable": "Inläggets sida var inte online i tid, så inget skickades",
+        "pending": "Webmentions för det här inlägget har inte skickats än",
+        "old": "Det här inlägget är äldre än insticksprogrammet, så inget skickades"
+      }
+    },
     "results": {
       "title": "Recent Results",
       "target": "Target",
@@ -43,7 +64,8 @@
       "offline": "Inläggets sida är inte online, så inget skickades",
       "unknown": "Denna webmention finns inte i listan",
       "skipped": "Den sidan tar inte emot webmentions",
-      "busy": "Webmentions skickas just nu. Försök igen om en minut"
+      "busy": "Webmentions skickas just nu. Försök igen om en minut",
+      "now": "Skicka nu"
     },
     "help": {
       "title": "Hur det fungerar",

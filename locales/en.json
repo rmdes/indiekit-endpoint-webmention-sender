@@ -23,6 +23,27 @@
       "success": "Webmentions sent successfully",
       "error": "Error sending webmentions"
     },
+    "filter": {
+      "title": "Filter posts",
+      "all": "All",
+      "failed": "Failed",
+      "unreachable": "Unreachable",
+      "pending": "Pending",
+      "sent": "Sent",
+      "skipped": "Skipped",
+      "none": "No links",
+      "old": "Not sent",
+      "domain": "Website you linked to",
+      "apply": "Search",
+      "clear": "Show all websites",
+      "empty": "No posts found",
+      "note": {
+        "none": "This post has no links to other websites",
+        "unreachable": "The page of this post was not online in time, so nothing was sent",
+        "pending": "Webmentions for this post have not been sent yet",
+        "old": "This post is older than the plug-in, so nothing was sent"
+      }
+    },
     "results": {
       "title": "Recent Results",
       "target": "Target",
@@ -47,7 +68,8 @@
       "offline": "The page of this post is not online, so nothing was sent",
       "unknown": "This webmention is not in the list",
       "skipped": "That page does not accept webmentions",
-      "busy": "Webmentions are being sent right now. Try again in a minute"
+      "busy": "Webmentions are being sent right now. Try again in a minute",
+      "now": "Send now"
     },
     "help": {
       "title": "How it works",

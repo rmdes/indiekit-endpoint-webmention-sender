@@ -19,6 +19,27 @@
       "success": "Webmention 发送成功",
       "error": "发送 webmention 时出错"
     },
+    "filter": {
+      "title": "筛选帖子",
+      "all": "全部",
+      "failed": "失败",
+      "unreachable": "无法访问",
+      "pending": "待处理",
+      "sent": "已发送",
+      "skipped": "已跳过",
+      "none": "无链接",
+      "old": "未发送",
+      "domain": "您链接到的网站",
+      "apply": "搜索",
+      "clear": "显示所有网站",
+      "empty": "未找到帖子",
+      "note": {
+        "none": "此帖子没有指向其他网站的链接",
+        "unreachable": "此帖子的页面未及时上线，因此未发送任何内容",
+        "pending": "此帖子的 Webmention 尚未发送",
+        "old": "此帖子早于插件安装，因此未发送任何内容"
+      }
+    },
     "results": {
       "title": "Recent Results",
       "target": "Target",
@@ -43,7 +64,8 @@
       "offline": "此帖子的页面不在线，因此未发送任何内容",
       "unknown": "此 Webmention 不在列表中",
       "skipped": "该页面不接受 Webmention",
-      "busy": "正在发送 Webmention。请一分钟后重试"
+      "busy": "正在发送 Webmention。请一分钟后重试",
+      "now": "立即发送"
     },
     "help": {
       "title": "工作原理",

@@ -19,6 +19,27 @@
       "success": "Webmention berhasil dikirim",
       "error": "Kesalahan saat mengirim webmention"
     },
+    "filter": {
+      "title": "Saring postingan",
+      "all": "Semua",
+      "failed": "Gagal",
+      "unreachable": "Tidak terjangkau",
+      "pending": "Menunggu",
+      "sent": "Terkirim",
+      "skipped": "Dilewati",
+      "none": "Tanpa tautan",
+      "old": "Belum dikirim",
+      "domain": "Situs web yang Anda tautkan",
+      "apply": "Cari",
+      "clear": "Tampilkan semua situs web",
+      "empty": "Tidak ada postingan ditemukan",
+      "note": {
+        "none": "Postingan ini tidak memiliki tautan ke situs web lain",
+        "unreachable": "Halaman postingan ini tidak daring tepat waktu, jadi tidak ada yang dikirim",
+        "pending": "Webmention untuk postingan ini belum dikirim",
+        "old": "Postingan ini lebih lama dari plugin, jadi tidak ada yang dikirim"
+      }
+    },
     "results": {
       "title": "Recent Results",
       "target": "Target",
@@ -43,7 +64,8 @@
       "offline": "Halaman postingan ini tidak daring, jadi tidak ada yang dikirim",
       "unknown": "Webmention ini tidak ada dalam daftar",
       "skipped": "Halaman itu tidak menerima webmention",
-      "busy": "Webmention sedang dikirim. Coba lagi dalam satu menit"
+      "busy": "Webmention sedang dikirim. Coba lagi dalam satu menit",
+      "now": "Kirim sekarang"
     },
     "help": {
       "title": "Cara kerjanya",

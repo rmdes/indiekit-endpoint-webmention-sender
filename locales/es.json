@@ -19,6 +19,27 @@
       "success": "Webmentions enviados con éxito",
       "error": "Error al enviar webmentions"
     },
+    "filter": {
+      "title": "Filtrar publicaciones",
+      "all": "Todas",
+      "failed": "Fallidas",
+      "unreachable": "Inaccesibles",
+      "pending": "Pendientes",
+      "sent": "Enviadas",
+      "skipped": "Omitidas",
+      "none": "Sin enlaces",
+      "old": "No enviadas",
+      "domain": "Sitio web que has enlazado",
+      "apply": "Buscar",
+      "clear": "Mostrar todos los sitios web",
+      "empty": "No se han encontrado publicaciones",
+      "note": {
+        "none": "Esta publicación no tiene enlaces a otros sitios web",
+        "unreachable": "La página de esta publicación no estuvo en línea a tiempo, así que no se envió nada",
+        "pending": "Las webmentions de esta publicación aún no se han enviado",
+        "old": "Esta publicación es anterior al plugin, así que no se envió nada"
+      }
+    },
     "results": {
       "title": "Recent Results",
       "target": "Target",
@@ -43,7 +64,8 @@
       "offline": "La página de esta publicación no está en línea, así que no se ha enviado nada",
       "unknown": "Esta webmention no está en la lista",
       "skipped": "Esa página no acepta webmentions",
-      "busy": "Se están enviando webmentions. Inténtalo de nuevo en un minuto"
+      "busy": "Se están enviando webmentions. Inténtalo de nuevo en un minuto",
+      "now": "Enviar ahora"
     },
     "help": {
       "title": "Cómo funciona",
