@@ -33,6 +33,18 @@
       "failedLabel": "failed",
       "skippedLabel": "skipped"
     },
+    "resend": {
+      "action": "Action",
+      "again": "Renvoyer",
+      "retry": "Réessayer",
+      "sent": "La webmention a été envoyée",
+      "done": "Les webmentions de ce billet ont été renvoyées",
+      "failed": "La webmention n’a pas pu être envoyée. La raison est indiquée ci-dessous",
+      "offline": "La page de ce billet n’est pas en ligne, rien n’a donc été envoyé",
+      "unknown": "Cette webmention n’est pas dans la liste",
+      "skipped": "Cette page n’accepte pas les webmentions",
+      "busy": "Des webmentions sont en cours d’envoi. Réessayez dans une minute"
+    },
     "help": {
       "title": "Comment ça marche",
       "step1": "Lorsque vous publiez une publication avec des liens externes, elle est ajoutée à la file d'attente",

@@ -37,6 +37,18 @@
       "failedLabel": "failed",
       "skippedLabel": "skipped"
     },
+    "resend": {
+      "action": "Action",
+      "again": "Send again",
+      "retry": "Retry",
+      "sent": "The webmention was sent",
+      "done": "Webmentions for this post were sent again",
+      "failed": "The webmention could not be sent. The reason is below",
+      "offline": "The page of this post is not online, so nothing was sent",
+      "unknown": "This webmention is not in the list",
+      "skipped": "That page does not accept webmentions",
+      "busy": "Webmentions are being sent right now. Try again in a minute"
+    },
     "help": {
       "title": "How it works",
       "step1": "When you publish a post with external links, it's added to the pending queue",

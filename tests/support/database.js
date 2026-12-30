@@ -206,6 +206,10 @@ export const call = async (
     json(body) {
       this.body = body;
     },
+    redirect(location) {
+      this.statusCode = 302;
+      this.set("location", location);
+    },
     send(body) {
       this.body = body;
     },

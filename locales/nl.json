@@ -33,6 +33,18 @@
       "failedLabel": "failed",
       "skippedLabel": "skipped"
     },
+    "resend": {
+      "action": "Actie",
+      "again": "Opnieuw versturen",
+      "retry": "Opnieuw proberen",
+      "sent": "De webmention is verstuurd",
+      "done": "De webmentions voor dit bericht zijn opnieuw verstuurd",
+      "failed": "De webmention kon niet worden verstuurd. De reden staat hieronder",
+      "offline": "De pagina van dit bericht is niet online, dus er is niets verstuurd",
+      "unknown": "Deze webmention staat niet in de lijst",
+      "skipped": "Die pagina accepteert geen webmentions",
+      "busy": "Er worden nu webmentions verstuurd. Probeer het over een minuut opnieuw"
+    },
     "help": {
       "title": "Hoe het werkt",
       "step1": "Wanneer je een bericht met externe links publiceert, wordt het toegevoegd aan de wachtrij",
